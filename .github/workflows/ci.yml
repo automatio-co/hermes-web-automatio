@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: plugin
+      - uses: actions/checkout@v5
+        with:
+          repository: NousResearch/hermes-agent
+          path: hermes
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: pip install -e ./hermes pytest
+      - run: pytest -q plugin/tests
+      - run: hermes plugins validate "$GITHUB_WORKSPACE/plugin"
+      - name: Hermes loads the plugin and calls the provider
+        run: python plugin/tests/load_in_hermes.py

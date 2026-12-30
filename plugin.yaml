@@ -1,0 +1,16 @@
+manifest_version: 1
+name: web-automatio
+version: 1.0.0
+requires_hermes: ">=0.21.6"
+description: "Automatio web search and page reading for web_search and web_extract. Needs an Automatio API key; calls are paid in Automatio credits."
+author: Automatio
+kind: backend
+provides_web_providers:
+  - automatio
+provides_tools: []
+provides_hooks: []
+requires_env:
+  - name: AUTOMATIO_API_KEY
+    description: "Automatio API key (starts with aut_). A new account has 1,000 free credits, no card."
+    url: "https://automatio.ai/integrations?tab=api-keys"
+    secret: true
